@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator App</title>
+    <style>
+        * {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            width: 350px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: cyan;
+        }
+
+        input[type="number"],
+        input[type="submit"],
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        input[type="number"] {
+            background: #fff;
+            color: #000;
+        }
+
+        input[type="submit"],
+        button {
+            background: cyan;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover,
+        button:hover {
+            background: #00e6e6;
+        }
+
+        .checkbox-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        label {
+            font-size: 18px;
+        }
+
+        input[type="checkbox"] {
+            transform: scale(1.3);
+            margin-right: 5px;
+        }
+
+        #msg {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 15px;
+            color: yellow;
+            word-wrap: break-word;
+        }
+
+        #copyBtn {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Password Generator</h1>
+        <form onsubmit="generatePassword(event)">
+            <input type="number" id="len" placeholder="Enter password length (6-12)" min="6" max="12">
+
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="uc"> Uppercase</label>
+                <label><input type="checkbox" id="di"> Digits</label>
+                <label><input type="checkbox" id="sp"> Special Characters</label>
+            </div>
+
+            <input type="submit" value="Generate Password">
+        </form>
+
+        <h2 id="msg"></h2>
+        <button id="copyBtn" onclick="copyPassword()">Copy Password</button>
+    </div>
+
+    <script>
+        function generatePassword(event) {
+            event.preventDefault();
+
+            let len = parseInt(document.getElementById("len").value);
+            let uc = document.getElementById("uc").checked;
+            let di = document.getElementById("di").checked;
+            let sp = document.getElementById("sp").checked;
+            let msg = document.getElementById("msg");
+            let copyBtn = document.getElementById("copyBtn");
+
+            // Validation
+            if (isNaN(len) || len < 6 || len > 12) {
+                alert("Please enter a password length between 6 and 12.");
+                document.getElementById("len").focus();
+                return;
+            }
+
+            let chars = "abcdefghijklmnopqrstuvwxyz";
+            if (uc) chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            if (di) chars += "0123456789";
+            if (sp) chars += "!@#$%^&*()_+";
+
+            let password = "";
+            for (let i = 0; i < len; i++) {
+                let randomIndex = Math.floor(Math.random() * chars.length);
+                password += chars[randomIndex];
+            }
+
+            msg.innerText = "Generated Password: " + password;
+            copyBtn.style.display = "block"; // Show copy button
+            copyBtn.setAttribute("data-password", password); // Store password for copying
+        }
+
+        function copyPassword() {
+            let password = document.getElementById("copyBtn").getAttribute("data-password");
+            navigator.clipboard.writeText(password);
+            alert("Password copied to clipboard!");
+        }
+    </script>
+</body>
+
+</html>
